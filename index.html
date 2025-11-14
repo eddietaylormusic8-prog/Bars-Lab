@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bars Lab • AI Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      --bg: #020008;
+      --bg-soft: #050111;
+      --bg-card: #0b051b;
+      --accent-red: #ff3b6a;
+      --accent-red-soft: #ff6a88;
+      --accent-pill: #ff4b81;
+      --accent-pill-soft: #ff9e7a;
+      --accent-pill-dark: #c22f68;
+      --text-main: #f9fafb;
+      --text-soft: #9ca3af;
+      --border-soft: rgba(148, 163, 184, 0.28);
+      --pill-radius: 999px;
+      --radius-card: 22px;
+      --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        sans-serif;
+      background: radial-gradient(circle at top, #220019 0, #040010 40%, #020008);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px 10px 40px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 540px;
+      background: radial-gradient(circle at top left, #2b0014 0, #060010 40%, #020008);
+      border-radius: 30px;
+      padding: 18px 16px 24px;
+      border: 1px solid rgba(248, 113, 113, 0.18);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shell::before {
+      content: "";
+      position: absolute;
+      inset: -80px;
+      background:
+        radial-gradient(circle at 10% 0, rgba(239, 68, 68, 0.2), transparent 55%),
+        radial-gradient(circle at 90% 10%, rgba(234, 88, 12, 0.2), transparent 50%);
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .pill-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px 4px 6px;
+      border-radius: var(--pill-radius);
+      background: linear-gradient(
+        90deg,
+        rgba(239, 68, 68, 0.18),
+        rgba(249, 115, 22, 0.1)
+      );
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 16px;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #bbf7d0, #22c55e);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    }
+
+    .pill-chip {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    h1 {
+      font-size: 32px;
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .brand-1 {
+      color: var(--accent-red);
+    }
+    .brand-2 {
+      color: #f9fafb;
+      font-weight: 700;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(148, 163, 184, 0.9);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+    }
+
+    .subtitle span {
+      color: #e5e7eb;
+    }
+
+    .hero-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .hero-chip {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: var(--pill-radius);
+      background: radial-gradient(circle at top left, #ef4444, #f97316);
+      color: #0b0414;
+      font-weight: 600;
+      font-size: 13px;
+      border: none;
+      text-align: center;
+    }
+
+    .hero-chip-ghost {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: var(--pill-radius);
+      border: 1px dashed rgba(148, 163, 184, 0.55);
+      font-size: 11px;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    .nav-tabs {
+      margin-top: 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      white-space: nowrap;
+      overflow-x: auto;
+      gap: 10px;
+      padding-bottom: 6px;
+    }
+
+    .nav-tab {
+      flex: 0 0 auto;
+      padding: 6px 10px 8px;
+      border-radius: var(--pill-radius);
+      font-size: 12px;
+      color: var(--text-soft);
+      border: 1px solid transparent;
+      background: transparent;
+    }
+
+    .nav-tab.active {
+      border-color: rgba(251, 113, 133, 0.8);
+      background: radial-gradient(circle at top, rgba(248, 113, 113, 0.2), rgba(15, 23, 42, 0.9));
+      color: #fecaca;
+      font-weight: 600;
+    }
+
+    .tab-panels {
+      margin-top: 14px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, #16061f, #050111);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-soft);
+      padding: 14px 12px 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .card-subtitle {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .step-pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .pill-row-select {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-option {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: var(--pill-radius);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-soft);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .pill-option.active {
+      border-color: rgba(248, 113, 113, 0.9);
+      background: radial-gradient(circle at top left, #fb7185, #f97316);
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .input-shell {
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 8px 10px;
+      font-size: 13px;
+      color: #e5e7eb;
+    }
+
+    .input-shell::placeholder {
+      color: #6b7280;
+    }
+
+    .input-shell:focus {
+      outline: none;
+      border-color: rgba(251, 113, 133, 0.9);
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.5);
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: var(--pill-radius);
+      border: none;
+      background: linear-gradient(90deg, #fb7185, #fb923c);
+      color: #0b0414;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary span {
+      font-size: 16px;
+    }
+
+    .output-card {
+      margin-top: 10px;
+      padding: 10px 10px 11px;
+      border-radius: 16px;
+      background: radial-gradient(circle at top left, #111827, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      max-height: 160px;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .output-line {
+      padding-bottom: 3px;
+    }
+
+    .empty-output {
+      color: #6b7280;
+      font-style: italic;
+    }
+
+    .note {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .note strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .pill-row-small {
+      margin-top: 8px;
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .pill-tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .soon-card {
+      text-align: left;
+      padding: 12px 10px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .soon-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin-bottom: 4px;
+    }
+
+    @media (min-width: 700px) {
+      body {
+        padding-top: 30px;
+      }
+      .shell {
+        padding: 22px 20px 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- TOP BADGE -->
+    <div class="pill-row">
+      <div class="pill-dot"></div>
+      <span>BARS LAB</span>
+      <span>•</span>
+      <span class="pill-chip">LIVE red-zone studio</span>
+    </div>
+
+    <!-- HERO -->
+    <div class="eyebrow">Red-zone Songwriting Studio</div>
+    <h1>
+      <span class="brand-1">Bars Lab</span>
+      <span class="brand-2">AI Studio</span>
+    </h1>
+
+    <p class="subtitle">
+      Neon-red writing room for hooks, verses, cover art and mix ideas.
+      Inspired by styles like <span>Drake, Peso Pluma, Mac Miller, Bad Bunny,
+      YouTube underground & more</span> – but still sounding like you.
+    </p>
+
+    <div class="hero-row">
+      <button class="hero-chip" id="scrollLyric">
+        Open lyric studio ▸
+      </button>
+      <div class="hero-chip-ghost">
+        Front-end demo only – real AI connects later.
+      </div>
+    </div>
+
+    <!-- NAV TABS -->
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="lyric">Lyric Lab</button>
+      <button class="nav-tab" data-tab="audio">Audio Lab</button>
+      <button class="nav-tab" data-tab="cover">Cover Art</button>
+      <button class="nav-tab" data-tab="templates">Templates</button>
+      <button class="nav-tab" data-tab="creator">Creator Desk</button>
+    </div>
+
+    <!-- PANELS -->
+    <div class="tab-panels">
+      <!-- LYRIC LAB -->
+      <div class="panel active" id="panel-lyric">
+        <div class="card" id="lyricCard">
+          <div class="card-header-row">
+            <div>
+              <div class="card-title">Lyric Engine</div>
+              <div class="card-subtitle">Step 1 • Cook bars</div>
+            </div>
+            <div class="step-pill">Live demo</div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <div class="field-label">Mood / vibe</div>
+            </div>
+            <div class="pill-row-select" id="moodGroup">
+              <button class="pill-option active" data-value="flex">Flex / Confidence</button>
+              <button class="pill-option" data-value="heartbreak">Heartbreak</button>
+              <button class="pill-option" data-value="pain">Pain / Real talk</button>
+              <button class="pill-option" data-value="party">Party / Turn up</button>
+              <button class="pill-option" data-value="toxic">Toxic love</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <div class="field-label">Language</div>
+            </div>
+            <div class="pill-row-select" id="languageGroup">
+              <button class="pill-option active" data-value="english">English</button>
+              <button class="pill-option" data-value="spanglish">Spanglish</button>
+              <button class="pill-option" data-value="spanish">Spanish</button>
+              <button class="pill-option" data-value="bilingual">Bilingual</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <div class="field-label">Artist preset (influence, not copy)</div>
+            </div>
+            <div class="pill-row-select" id="artistGroup">
+              <button class="pill-option active" data-value="neutral">Neutral</button>
+              <button class="pill-option" data-value="drake">Drake</button>
+              <button class="pill-option" data-value="kendrick">Kendrick</button>
+              <button class="pill-option" data-value="mac">Mac Miller</button>
+              <button class="pill-option" data-value="peso">Peso Pluma</button>
+              <button class="pill-option" data-value="badbunny">Bad Bunny</button>
+              <button class="pill-option" data-value="uzi">Lil Uzi</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <div class="field-label">Song topic / idea</div>
+              <div class="field-hint">1–2 words is enough</div>
+            </div>
+            <input
+              id="topicInput"
+              class="input-shell"
+              placeholder="Example: fake friends, late-night drive, heartbreak glow-up"
+            />
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <div class="field-label">Rhyme target (word at end of bar)</div>
+              <div class="field-hint">Optional</div>
+            </div>
+            <input
+              id="rhymeInput"
+              class="input-shell"
+              placeholder="Example: pain, money, city, forever..."
+            />
+          </div>
+
+          <button class="btn-primary" id="generateBtn">
+            <span>Generate sample bars</span> <span>▸</span>
+          </button>
+
+          <div class="output-card" id="barsOutput">
+            <div class="empty-output">
+              Your demo bars will show up here. Tap “Generate sample bars” to cook.
+            </div>
+          </div>
+
+          <div class="note">
+            This is a <strong>front-end demo</strong>. Real infinite AI bars will connect
+            to a backend (like ChatGPT-style) once you hook in an API.
+          </div>
+
+          <div class="pill-row-small">
+            <div class="pill-tag">Hooks</div>
+            <div class="pill-tag">Verses</div>
+            <div class="pill-tag">TikTok snippets</div>
+            <div class="pill-tag">Red-zone writing energy</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUDIO LAB -->
+      <div class="panel" id="panel-audio">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <div class="card-title">Audio Lab</div>
+              <div class="card-subtitle">Step 2 • Vocal & mix ideas</div>
+            </div>
+            <div class="step-pill">Coming next</div>
+          </div>
+
+          <div class="soon-card">
+            <div class="soon-title">What this tab will do</div>
+            <p>
+              • Chain vocal presets for auto-tune, saturation and space.<br />
+              • Reference mix templates (Drake late-night, underground YouTube, Latin trap).<br />
+              • Export a “starting-point” chain you can send to your engineer.
+            </p>
+          </div>
+
+          <div class="pill-row-small">
+            <div class="pill-tag">Vocal presets</div>
+            <div class="pill-tag">Beat pocket notes</div>
+            <div class="pill-tag">Engineer-ready chain</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COVER ART -->
+      <div class="panel" id="panel-cover">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <div class="card-title">Cover Art Lab</div>
+              <div class="card-subtitle">Step 3 • Visual identity</div>
+            </div>
+            <div class="step-pill">Concept mode</div>
+          </div>
+
+          <div class="soon-card">
+            <div class="soon-title">Planned tools</div>
+            <p>
+              • Prompt builder for AI cover art (no generic “type beat” vibes).<br />
+              • Color palettes that match your mood & artist preset.<br />
+              • Export prompts for Midjourney, DALL·E, or your designer.
+            </p>
+          </div>
+
+          <div class="pill-row-small">
+            <div class="pill-tag">Album systems</div>
+            <div class="pill-tag">TikTok cover crops</div>
+            <div class="pill-tag">Playlist-ready</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEMPLATES -->
+      <div class="panel" id="panel-templates">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <div class="card-title">Song Templates</div>
+              <div class="card-subtitle">Hooks • Verses • TikTok cuts</div>
+            </div>
+            <div class="step-pill">Structure</div>
+          </div>
+
+          <div class="soon-card">
+            <div class="soon-title">Template ideas</div>
+            <p>
+              • 1-minute TikTok hook format (high replay energy).<br />
+              • 3-section heartbreak story arc for albums.<br />
+              • Bilingual Latin / English structure presets.
+            </p>
+          </div>
+
+          <div class="pill-row-small">
+            <div class="pill-tag">Hook-first thinking</div>
+            <div class="pill-tag">Album arcs</div>
+            <div class="pill-tag">Content systems</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CREATOR DESK -->
+      <div class="panel" id="panel-creator">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <div class="card-title">Creator Desk</div>
+              <div class="card-subtitle">Your hub as an artist</div>
+            </div>
+            <div class="step-pill">For Eddie Taylor</div>
+          </div>
+
+          <div class="soon-card">
+            <div class="soon-title">Vision</div>
+            <p>
+              • All your Bars Lab sessions in one place.<br />
+              • Favorite hooks, cover concepts, and caption ideas pinned.<br />
+              • “Investor mode” view to show the vision to devs, partners, and fans.
+            </p>
+          </div>
+
+          <div class="pill-row-small">
+            <div class="pill-tag">Artist OS</div>
+            <div class="pill-tag">Session history</div>
+            <div class="pill-tag">Pitch-ready</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching
+    const tabs = document.querySelectorAll(".nav-tab");
+    const panels = document.querySelectorAll(".panel");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-tab");
+
+        tabs.forEach((t) => t.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+
+        tab.classList.add("active");
+        document.getElementById("panel-" + target).classList.add("active");
+
+        if (target === "lyric") {
+          document.getElementById("lyricCard").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    // Scroll hero button to lyric card
+    document.getElementById("scrollLyric").addEventListener("click", () => {
+      document.querySelector('[data-tab="lyric"]').click();
+      document.getElementById("lyricCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Toggle pill groups
+    function wirePills(groupId) {
+      const group = document.getElementById(groupId);
+      if (!group) return;
+      group.addEventListener("click", (e) => {
+        const btn = e.target.closest(".pill-option");
+        if (!btn) return;
+        [...group.querySelectorAll(".pill-option")].forEach((b) =>
+          b.classList.remove("active")
+        );
+        btn.classList.add("active");
+      });
+    }
+
+    ["moodGroup", "languageGroup", "artistGroup"].forEach(wirePills);
+
+    // Fake sample bars
+    const barsOutput = document.getElementById("barsOutput");
+    const topicInput = document.getElementById("topicInput");
+    const rhymeInput = document.getElementById("rhymeInput");
+
+    const moodBars = {
+      flex: [
+        "Turned every setback to a different kind of flex, now the city say my name like a text.",
+        "Money on my mind but the vision even bigger, manifesting every bar, I don’t need a trigger.",
+        "Every late night note turned into a hundred-millie playlist, this is manifestation over hatred."
+      ],
+      heartbreak: [
+        "She left in the winter, but my heart learned how to glow, now the ice on my wrist where the tears used to flow.",
+        "Turned the screenshots to verses, now the pain pay the rent, every read-receipt moment is a bar heaven-sent.",
+        "We were promised forever in a DM that failed, now the only thing delivered is the story I tell."
+      ],
+      pain: [
+        "Couch made of Ls but the frame made of gold, I was drowning in the doubt till the pen took control.",
+        "Told myself one more song, one more try, now the hurt in my chest turned to fuel in my drive.",
+        "I was praying for a hand, got a beat instead, now the drum patterns listen to the things I never said."
+      ],
+      party: [
+        "Section full of angels and the bass real mean, every toast to the losses made the glow-up scene.",
+        "Bottle after bottle but the focus never changed, I just network in the noise while the others entertain.",
+        "Lights low, speakers on, city feel electric, every little moment is a clip for the metrics."
+      ],
+      toxic: [
+        "We argue in the Uber then we kiss at the light, love you like a bad habit I refuse to rewrite.",
+        "Blocked you on the gram but you still in my drafts, every time I try to leave you I just loop back.",
+        "You poison in a cup with a cherry on top, every sip taste wrong but I still can’t stop."
+      ]
+    };
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", () => {
+      const mood = document.querySelector("#moodGroup .pill-option.active")?.dataset.value || "flex";
+      const language = document.querySelector("#languageGroup .pill-option.active")?.dataset.value || "english";
+      const artist = document.querySelector("#artistGroup .pill-option.active")?.dataset.value || "neutral";
+      const topic = topicInput.value.trim();
+      const rhyme = rhymeInput.value.trim();
+
+      const base = moodBars[mood] || moodBars["flex"];
+      const line1 = pick(base);
+      const topicBit = topic
+        ? `This one's about ${topic.toLowerCase()}, wrote it in the red-zone while the city slept.`
+        : "This one came straight from the red-zone session, no second-guessing on the pen.";
+      let rhymeBit = "";
+
+      if (rhyme) {
+        rhymeBit = `Tried to land every bar on “${rhyme.toLowerCase()}”, just to prove I could rhyme my way out of any phase.`;
+      } else {
+        rhymeBit = "Didn’t chase a perfect rhyme, just chased the feeling till it felt like truth.";
+      }
+
+      let artistBit = "";
+      switch (artist) {
+        case "drake":
+          artistBit = "Floats like late-night Drake, captions already writing themselves.";
+          break;
+        case "kendrick":
+          artistBit = "Pocket sharp like Kendrick, every word got layers if you really listen.";
+          break;
+        case "mac":
+          artistBit = "Heart warm like Mac, sad jokes over beautiful chords.";
+          break;
+        case "peso":
+          artistBit = "Has that Peso Pluma energy, half heartbreak, half flex.";
+          break;
+        case "badbunny":
+          artistBit = "Bad Bunny chaos in the mix, stadium hooks in a tiny room.";
+          break;
+        case "uzi":
+          artistBit = "Uzi bounce with anime glow, feels like a late-night drive in a video game.";
+          break;
+        default:
+          artistBit = "Kept it neutral so it still sounds like you, not a copy.";
+      }
+
+      let langBit = "";
+      if (language === "spanglish") {
+        langBit = "Lines slide between English and Spanish, perfect for Spanglish captions.";
+      } else if (language === "spanish") {
+        langBit = "Full Spanish mode – built for Latin playlists and late-night stories.";
+      } else if (language === "bilingual") {
+        langBit = "Hook in English, pain in Spanish – real bilingual heart-talk.";
+      } else {
+        langBit = "Pure English for now, but the flow can flip languages whenever you want.";
+      }
+
+      barsOutput.innerHTML = `
+        <div class="output-line">${line1}</div>
+        <div class="output-line">${topicBit}</div>
+        <div class="output-line">${rhymeBit}</div>
+        <div class="output-line">${artistBit}</div>
+        <div class="output-line">${langBit}</div>
+      `;
+    });
+  </script>
+</body>
+</html>
